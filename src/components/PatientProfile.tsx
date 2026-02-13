@@ -16,7 +16,7 @@ const PatientProfile: React.FC<{ patient: Patient }> = ({ patient }) => {
     };
 
     return (
-        <div className="bg-white rounded-2xl shadow-sm p-4 h-full flex flex-col overflow-y-auto custom-scrollbar">
+        <div className="bg-white rounded-2xl shadow-sm p-6 h-full flex flex-col overflow-y-auto custom-scrollbar">
             <div className="flex flex-col items-center mb-6">
                 <img
                     src={patient.profile_picture}
@@ -29,7 +29,7 @@ const PatientProfile: React.FC<{ patient: Patient }> = ({ patient }) => {
             <div className="flex flex-col gap-6 flex-1">
                 <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
-                        <img src="/BirthIcon.svg" alt="Date of Birth" className="w-5 h-5" />
+                        <img src="/BirthIcon.svg" alt="Date of Birth" className="w-10 h-10" />
                     </div>
                     <div>
                         <p className="text-sm text-gray-500">Date Of Birth</p>
@@ -39,7 +39,7 @@ const PatientProfile: React.FC<{ patient: Patient }> = ({ patient }) => {
 
                 <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
-                        <img src="/FemaleIcon.svg" alt="Gender" className="w-5 h-5" />
+                        <img src="/FemaleIcon.svg" alt="Gender" className="w-10 h-10" />
                     </div>
                     <div>
                         <p className="text-sm text-gray-500">Gender</p>
@@ -49,7 +49,7 @@ const PatientProfile: React.FC<{ patient: Patient }> = ({ patient }) => {
 
                 <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
-                        <img src="/PhoneIcon.svg" alt="Contact" className="w-5 h-5" />
+                        <img src="/PhoneIcon.svg" alt="Contact" className="w-10 h-10" />
                     </div>
                     <div>
                         <p className="text-sm text-gray-500">Contact Info.</p>
@@ -59,7 +59,7 @@ const PatientProfile: React.FC<{ patient: Patient }> = ({ patient }) => {
 
                 <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
-                        <img src="/PhoneIcon.svg" alt="Emergency" className="w-5 h-5" />
+                        <img src="/PhoneIcon.svg" alt="Emergency" className="w-10 h-10" />
                     </div>
                     <div>
                         <p className="text-sm text-gray-500">Emergency Contacts</p>
@@ -69,7 +69,7 @@ const PatientProfile: React.FC<{ patient: Patient }> = ({ patient }) => {
 
                 <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
-                        <img src="/InsuranceIcon.svg" alt="Insurance" className="w-5 h-5" />
+                        <img src="/InsuranceIcon.svg" alt="Insurance" className="w-10 h-10" />
                     </div>
                     <div>
                         <p className="text-sm text-gray-500">Insurance Provider</p>

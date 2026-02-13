@@ -80,20 +80,20 @@ const DiagnosisHistory: React.FC<{ patient: Patient }> = ({ patient }) => {
     const latestStats = diagnosisHistory[0];
 
     return (
-        <div className="bg-white rounded-2xl shadow-sm p-4">
+        <div className="bg-white rounded-2xl shadow-sm p-5">
             <h2 className="text-xl font-bold text-gray-800 mb-4">Diagnosis History</h2>
 
             {/* Chart Section */}
-            <div className="bg-[#F4F0FE] rounded-xl p-4 mb-4 flex flex-col lg:flex-row gap-4">
+            <div className="bg-[#F4F0FE] rounded-xl p-3 mb-4 flex flex-col lg:flex-row gap-3">
                 <div className="flex-1 font-bold text-gray-700 font-manrope">
-                    <div className="flex justify-between items-center mb-3">
+                    <div className="flex justify-between items-center mb-2">
                         <h3 className="text-lg font-bold text-gray-700">Blood Pressure</h3>
                         <div className="flex items-center gap-2">
                             <span className="text-sm text-gray-600">Last 6 months</span>
                             <img src="/ArrowDown.svg" alt="arrow" className="w-3 h-3" />
                         </div>
                     </div>
-                    <div className="relative h-48 w-full">
+                    <div className="relative h-[200px] w-full">
                         <Line options={options} data={data} />
                     </div>
                 </div>

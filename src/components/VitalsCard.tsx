@@ -11,7 +11,7 @@ interface VitalsCardProps {
 
 const VitalsCard: React.FC<VitalsCardProps> = ({ icon, title, value, unit, status, bgColor }) => {
     return (
-        <div className={`rounded-xl p-3 flex flex-col justify-between ${bgColor}`}>
+        <div className={`rounded-xl p-4 flex flex-col justify-between ${bgColor}`}>
             <div className="bg-white rounded-full w-16 h-16 flex items-center justify-center mb-3 shadow-sm">
                 {typeof icon === 'string' ? (
                     <img src={icon} alt={title} className="w-8 h-8" />

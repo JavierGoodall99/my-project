@@ -33,14 +33,14 @@ function App() {
     <div className="h-screen bg-gray-100 flex flex-col font-sans overflow-hidden">
       <Header />
 
-      <main className="flex-1 px-4 pb-4 flex flex-row gap-4 min-h-0">
+      <main className="flex-1 px-[18px] pb-[18px] flex flex-row gap-[18px] min-h-0 justify-center">
         {/* Left Sidebar - Patients */}
-        <div className="w-[280px] shrink-0 min-h-0">
+        <div className="w-[270px] shrink-0 min-h-0">
           <PatientsSidebar patients={patients} />
         </div>
 
         {/* Middle Content - Diagnosis History & List */}
-        <div className="flex-1 flex flex-col gap-4 overflow-y-auto custom-scrollbar min-h-0">
+        <div className="flex-1 flex flex-col gap-[18px] overflow-y-auto custom-scrollbar min-h-0 max-w-[766px]">
           {selectedPatient && (
             <>
               <DiagnosisHistory patient={selectedPatient} />
@@ -50,7 +50,7 @@ function App() {
         </div>
 
         {/* Right Sidebar - Profile & Lab Results */}
-        <div className="w-[280px] shrink-0 flex flex-col gap-4 overflow-y-auto custom-scrollbar min-h-0">
+        <div className="w-[367px] shrink-0 flex flex-col gap-[18px] overflow-y-auto custom-scrollbar min-h-0">
           {selectedPatient && (
             <>
               <PatientProfile patient={selectedPatient} />

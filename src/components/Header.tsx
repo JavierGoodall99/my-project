@@ -2,7 +2,7 @@ import React from 'react';
 
 const Header: React.FC = () => {
     return (
-        <header className="bg-white rounded-[70px] px-8 py-4 flex items-center justify-between shadow-sm mb-6 mx-4 mt-4">
+        <header className="bg-white rounded-[70px] px-8 py-3 flex items-center justify-between shadow-sm mb-[18px] mx-[18px] mt-[18px]">
             {/* Logo */}
             <div className="flex items-center gap-2">
                 <img src="/TestLogo.svg" alt="Tech.Care Logo" className="h-10" />
