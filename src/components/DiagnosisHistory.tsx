@@ -13,6 +13,8 @@ import {
 import { Line } from 'react-chartjs-2';
 import VitalsCard from './VitalsCard';
 
+import { Patient } from '../types';
+
 ChartJS.register(
     CategoryScale,
     LinearScale,
@@ -23,14 +25,18 @@ ChartJS.register(
     Legend
 );
 
-const DiagnosisHistory: React.FC = () => {
+const DiagnosisHistory: React.FC<{ patient: Patient }> = ({ patient }) => {
+
+    const diagnosisHistory = patient.diagnosis_history || [];
+    // Take the last 6 months for the chart, reversing to show chronological order
+    const chartHistory = diagnosisHistory.slice(0, 6).reverse();
 
     const data = {
-        labels: ['Oct, 2023', 'Nov, 2023', 'Dec, 2023', 'Jan, 2024', 'Feb, 2024', 'Mar, 2024'],
+        labels: chartHistory.map((entry) => `${entry.month.slice(0, 3)}, ${entry.year}`),
         datasets: [
             {
                 label: 'Systolic',
-                data: [120, 115, 160, 110, 150, 160],
+                data: chartHistory.map((entry) => entry.blood_pressure.systolic.value),
                 borderColor: '#E66FD2', // Pink
                 backgroundColor: '#E66FD2',
                 tension: 0.4,
@@ -39,7 +45,7 @@ const DiagnosisHistory: React.FC = () => {
             },
             {
                 label: 'Diastolic',
-                data: [110, 65, 110, 90, 70, 78],
+                data: chartHistory.map((entry) => entry.blood_pressure.diastolic.value),
                 borderColor: '#8C6FE6', // Purple
                 backgroundColor: '#8C6FE6',
                 tension: 0.4,
@@ -53,32 +59,25 @@ const DiagnosisHistory: React.FC = () => {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-            legend: {
-                display: false, // We'll build a custom legend
-            },
-            title: {
-                display: false,
-            },
+            legend: { display: false },
+            title: { display: false },
         },
         scales: {
             y: {
                 beginAtZero: false,
                 min: 60,
                 max: 180,
-                grid: {
-                    color: '#E5E7EB', // Tailwind gray-200
-                },
-                ticks: {
-                    stepSize: 20,
-                }
+                grid: { color: '#E5E7EB' },
+                ticks: { stepSize: 20 }
             },
             x: {
-                grid: {
-                    display: false
-                }
+                grid: { display: false }
             }
         },
     };
+
+    // Latest stats (first entry in the array)
+    const latestStats = diagnosisHistory[0];
 
     return (
         <div className="bg-white rounded-2xl shadow-sm p-4">
@@ -107,8 +106,14 @@ const DiagnosisHistory: React.FC = () => {
                             <div className='w-3 h-3 rounded-full bg-[#E66FD2]'></div>
                             <span className='font-bold text-gray-700 text-sm'>Systolic</span>
                         </div>
-                        <span className='text-3xl font-bold text-gray-800'>160</span>
-                        <span className='text-sm text-gray-600'>▲ Higher than Average</span>
+                        <span className='text-3xl font-bold text-gray-800'>{latestStats?.blood_pressure.systolic.value || '--'}</span>
+                        <div className='flex items-center gap-2'>
+                            {latestStats?.blood_pressure.systolic.levels === 'Higher than Average' ? (
+                                <span className='text-sm text-gray-600 flex items-center gap-1'><span className='text-xs'>▲</span> Higher than Average</span>
+                            ) : (
+                                <span className='text-sm text-gray-600'>{latestStats?.blood_pressure.systolic.levels}</span>
+                            )}
+                        </div>
                     </div>
 
                     {/* Diastolic */}
@@ -117,8 +122,14 @@ const DiagnosisHistory: React.FC = () => {
                             <div className='w-3 h-3 rounded-full bg-[#8C6FE6]'></div>
                             <span className='font-bold text-gray-700 text-sm'>Diastolic</span>
                         </div>
-                        <span className='text-3xl font-bold text-gray-800'>78</span>
-                        <span className='text-sm text-gray-600'>▼ Lower than Average</span>
+                        <span className='text-3xl font-bold text-gray-800'>{latestStats?.blood_pressure.diastolic.value || '--'}</span>
+                        <div className='flex items-center gap-2'>
+                            {latestStats?.blood_pressure.diastolic.levels === 'Lower than Average' ? (
+                                <span className='text-sm text-gray-600 flex items-center gap-1'><span className='text-xs'>▼</span> Lower than Average</span>
+                            ) : (
+                                <span className='text-sm text-gray-600'>{latestStats?.blood_pressure.diastolic.levels}</span>
+                            )}
+                        </div>
                     </div>
                 </div>
             </div>
@@ -128,25 +139,25 @@ const DiagnosisHistory: React.FC = () => {
                 <VitalsCard
                     icon="/respiratory rate.svg"
                     title="Respiratory Rate"
-                    value="20"
+                    value={latestStats?.respiratory_rate.value?.toString() || '--'}
                     unit="bpm"
-                    status="Normal"
+                    status={latestStats?.respiratory_rate.levels || 'Normal'}
                     bgColor="bg-[#E0F3FA]"
                 />
                 <VitalsCard
                     icon="/temperature.svg"
                     title="Temperature"
-                    value="98.6"
+                    value={latestStats?.temperature.value?.toString() || '--'}
                     unit="°F"
-                    status="Normal"
+                    status={latestStats?.temperature.levels || 'Normal'}
                     bgColor="bg-[#FFE6E6]"
                 />
                 <VitalsCard
                     icon="/HeartBPM.svg"
                     title="Heart Rate"
-                    value="78"
+                    value={latestStats?.heart_rate.value?.toString() || '--'}
                     unit="bpm"
-                    status="Lower than Average"
+                    status={latestStats?.heart_rate.levels || 'Normal'}
                     bgColor="bg-[#FFE6F1]"
                 />
             </div>

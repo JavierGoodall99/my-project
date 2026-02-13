@@ -1,7 +1,12 @@
 import React from 'react';
-import { patients } from '../data/mockData';
 
-const PatientsSidebar: React.FC = () => {
+import { Patient } from '../types';
+
+interface PatientsSidebarProps {
+    patients: Patient[];
+}
+
+const PatientsSidebar: React.FC<PatientsSidebarProps> = ({ patients }) => {
     return (
         <div className="bg-white rounded-2xl shadow-sm h-full flex flex-col overflow-hidden">
             <div className="p-5 flex items-center justify-between">
